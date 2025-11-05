@@ -2,6 +2,7 @@ package com.ganesha.resources;
 
 import com.ganesha.service.userService.IUserService;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -16,6 +17,7 @@ public class UserResource {
 
     private final IUserService userService;
 
+    @Inject
     public UserResource(IUserService userService){
         this.userService = userService;
     }

@@ -1,8 +1,6 @@
 package com.ganesha;
 
-import com.ganesha.resources.UserResource;
-import com.ganesha.service.userService.IUserService;
-import com.ganesha.service.userService.UserService;
+import com.ganesha.module.ServiceBinder;
 import io.dropwizard.core.Application;
 import io.dropwizard.core.setup.Bootstrap;
 import io.dropwizard.core.setup.Environment;
@@ -30,10 +28,7 @@ public class DWApplication extends Application<DWConfiguration> {
     @Override
     public void run(final DWConfiguration configuration,
                     final Environment environment) {
-        final IUserService userService = new UserService();
-        
-        final UserResource userResource = new UserResource(userService);
-        environment.jersey().register(userResource);
+        environment.jersey().register(new ServiceBinder());
     }
 
 }
