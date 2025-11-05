@@ -2,10 +2,10 @@ package com.ganesha.resources;
 
 import com.ganesha.service.userService.IUserService;
 
-import javax.inject.Inject;
-import javax.ws.rs.*;
-import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.Response;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 
 /**
  * Created by bhargav.naik on 13/09/16.

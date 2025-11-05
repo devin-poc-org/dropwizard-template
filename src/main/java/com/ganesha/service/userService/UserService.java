@@ -1,6 +1,6 @@
 package com.ganesha.service.userService;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 /**
  * Created by bhargav.naik on 14/09/16.
