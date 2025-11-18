@@ -4,8 +4,12 @@ import com.ganesha.module.ServiceModule;
 import com.google.inject.Stage;
 import com.hubspot.dropwizard.guice.GuiceBundle;
 import io.dropwizard.Application;
+import io.dropwizard.db.DataSourceFactory;
+import io.dropwizard.jdbi.DBIFactory;
+import io.dropwizard.migrations.MigrationsBundle;
 import io.dropwizard.setup.Bootstrap;
 import io.dropwizard.setup.Environment;
+import org.skife.jdbi.v2.DBI;
 
 import java.text.SimpleDateFormat;
 
@@ -26,9 +30,14 @@ public class DWApplication extends Application<DWConfiguration> {
     @Override
     public void initialize(final Bootstrap<DWConfiguration> bootstrap) {
 
-        ServiceModule module = new ServiceModule(bootstrap.getObjectMapper(), bootstrap.getMetricRegistry());
+        bootstrap.addBundle(new MigrationsBundle<DWConfiguration>() {
+            @Override
+            public DataSourceFactory getDataSourceFactory(DWConfiguration configuration) {
+                return configuration.getDataSourceFactory();
+            }
+        });
+
         guiceBundle = GuiceBundle.<DWConfiguration>newBuilder()
-                .addModule(module)
                 .enableAutoConfig(getClass().getPackage().getName())
                 .setConfigClass(DWConfiguration.class)
                 .build(Stage.DEVELOPMENT);
@@ -39,7 +48,16 @@ public class DWApplication extends Application<DWConfiguration> {
 
     @Override
     public void run(final DWConfiguration configuration,
-                    final Environment environment) {
+                    final Environment environment) throws Exception {
+        
+        ServiceModule module = new ServiceModule(
+            environment.getObjectMapper(), 
+            environment.metrics(), 
+            environment, 
+            configuration
+        );
+        
+        guiceBundle.getInjector().createChildInjector(module);
     }
 
 }
